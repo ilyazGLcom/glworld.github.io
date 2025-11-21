@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GL - Modern Business Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main: #2775ab;
+      --accent: #ff7143;
+      --gray-bg: #f7f9fa;
+      --dark: #273042;
+      --light: #fff;
+      --gradient: linear-gradient(90deg, #2775ab 70%, #ff7143 100%);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--gray-bg); color: var(--dark); font-family: 'Open Sans', Arial, sans-serif; }
+    header {
+      background: var(--gradient);
+      color: var(--light);
+      padding: 32px 0 48px 0;
+      text-align: center;
+      position: relative;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+    nav a {
+      color: var(--light);
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: border .3s;
+    }
+    nav a:hover { border-bottom: 2px solid var(--accent);}
+    .hero {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 32px 12px 0 12px;
+      text-align: center;
+      position: relative;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+      font-weight: 700;
+      letter-spacing: -2px;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      color: #ecf1f7;
+      margin-bottom: 28px;
+    }
+    .cta-btn {
+      padding: 12px 32px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--light);
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .3s, box-shadow .3s;
+      box-shadow: 0 2px 8px rgba(40,50,80,.10);
+      margin: 0 8px 16px 8px;
+    }
+    .cta-btn:hover { background: #fc512c; }
+    main { max-width: 1200px; margin: 32px auto; }
+    section { margin-bottom: 48px; }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+    }
+    .feature-card {
+      background: var(--light);
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      padding: 32px 24px;
+      max-width: 330px;
+      flex: 1 1 330px;
+      text-align: center;
+      transition: transform .3s, box-shadow .3s;
+      border-bottom: 4px solid var(--accent);
+    }
+    .feature-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 8px 32px rgba(40,60,120,0.13);
+    }
+    .feature-card svg {
+      display: block;
+      margin: 0 auto 16px auto;
+      height: 42px;width: 42px;
+      fill: var(--main);
+    }
+    .feature-card h3 { margin-top: 8px; font-size: 1.25rem;}
+    .portfolio-list {
+      display: flex; flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+    }
+    .portfolio-card {
+      background: var(--light);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.09);
+      flex: 1 1 240px;
+      max-width: 290px;
+      min-width: 210px;
+      text-align: center;
+      padding: 24px 14px 18px 14px;
+      transition: box-shadow .25s;
+      border: 1.5px solid var(--main);
+    }
+    .portfolio-card:hover {
+      box-shadow: 0 6px 28px rgba(60,90,130,.11);
+      border: 1.5px solid var(--accent);
+    }
+    .portfolio-card img {
+      width: 90%; border-radius: 8px; margin-bottom: 10px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      background: #f2f4f8;
+    }
+    .portfolio-card h4 { margin: 10px 0 5px 0; }
+    .portfolio-card p { font-size: 0.95em; color: #7581a1;}
+    /* Ad zones */
+    .ad-zone {
+      background: #e5f2fa;
+      margin: 18px 0;
+      border: 2px dashed var(--accent);
+      border-radius: 10px;
+      color: var(--main);
+      font-style: italic;
+      padding: 18px;
+      text-align: center;
+      font-size: 1.13em;
+    }
+    /* Footer */
+    footer {
+      background: var(--gradient);
+      color: var(--light);
+      text-align: center;
+      padding: 20px 0 16px 0;
+      font-size: 1.08rem;
+    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .features, .portfolio-list {
+        flex-direction: column;
+        align-items: center;
+      }
+      .feature-card, .portfolio-card {
+        max-width: 95vw;
+      }
+      nav {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+    }
+    @media (max-width: 550px) {
+      .hero h1 { font-size: 2.0rem; }
+      .feature-card, .portfolio-card { padding: 18px 8px; }
+      .ad-zone { padding: 10px;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hero" id="home">
+    <h1>Good Design is Good Business</h1>
+    <p>Create a professional, modern, and fully free business website—fast, clean, and ready to make money.</p>
+    <a href="#portfolio"><button class="cta-btn">See Portfolio</button></a>
+    <a href="#contact"><button class="cta-btn">Contact Us</button></a>
+  </div>
+</header>
+
+<main>
+  <section class="ad-zone">
+    <!-- Ad Zone 1: Top Banner -->
+    Your ad here – easy copy/paste for PropellerAds or Adsterra code!
+  </section>
+
+  <section id="features">
+    <h2 style="text-align:center;">Features</h2>
+    <div class="features">
+      <div class="feature-card">
+        <!-- SVG icon -->
+        <svg><circle cx="21" cy="21" r="18"/></svg>
+        <h3>Modern & Attractive</h3>
+        <p>Sleek layout, bold colors, and interactive hover cards.</p>
+      </div>
+      <div class="feature-card">
+        <svg><rect width="30" height="30" x="6" y="6" rx="7"/></svg>
+        <h3>Responsive</h3>
+        <p>Perfect on PC, tablets, and phones. Mobile-first design.</p>
+      </div>
+      <div class="feature-card">
+        <svg><polygon points="20,3 3,39 39,39" /></svg>
+        <h3>Easy Monetization</h3>
+        <p>Multiple ad spots assigned. Paste your ad network code and earn.</p>
+      </div>
+      <div class="feature-card">
+        <svg><ellipse cx="21" cy="21" rx="18" ry="10"/></svg>
+        <h3>Embed Links</h3>
+        <p>Show affiliate products, YouTube, or any external links easily.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-zone">
+    <!-- Ad Zone 2: Middle Banner -->
+    Space for a high-earning ad unit.
+  </section>
+
+  <section id="portfolio">
+    <h2 style="text-align:center;">Portfolio</h2>
+    <div class="portfolio-list">
+      <div class="portfolio-card">
+        <img src="https://placehold.co/350x200/2775ab/fff?text=Project+1" alt="Project 1" />
+        <h4>Project Name 1</h4>
+        <p>Description or highlight details here.</p>
+        <a href="#" class="cta-btn" style="background:var(--main);">Visit Project</a>
+      </div>
+      <div class="portfolio-card">
+        <img src="https://placehold.co/350x200/ff7143/fff?text=Project+2" alt="Project 2" />
+        <h4>Affiliate Product</h4>
+        <p>Monetize with affiliate links or product showcases.</p>
+        <a href="#" class="cta-btn" style="background:var(--accent);">Buy Now</a>
+      </div>
+      <div class="portfolio-card">
+        <img src="https://placehold.co/350x200/ff7143/fff?text=Project+3" alt="Project 3" />
+        <h4>Embedded YouTube</h4>
+        <p style="height:32px">
+          <a href="https://youtube.com" target="_blank" style="color: var(--main);">Watch my video channel!</a>
+        </p>
+      </div>
+      <div class="portfolio-card">
+        <img src="https://placehold.co/350x200/2775ab/fff?text=Project+4" alt="Project 4" />
+        <h4>Ad Showcase</h4>
+        <p>Add more details or sponsors here as you grow.</p>
+        <a href="#" class="cta-btn" style="background:var(--main);">Details</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-zone">
+    <!-- Ad Zone 3: Bottom Banner -->
+    Paste another ad code here if you want maximum income.
+  </section>
+
+  <section id="contact">
+    <h2 style="text-align:center;">Contact</h2>
+    <form style="max-width: 410px; margin:auto;">
+      <label>Name:<br /><input type="text" style="width:100%;padding:7px;" required></label><br /><br/>
+      <label>Email:<br /><input type="email" style="width:100%;padding:7px;" required></label><br /><br/>
+      <label>Message:<br /><textarea style="width:100%;padding:7px;" rows="4" required></textarea></label><br /><br/>
+      <button class="cta-btn" type="submit">Send</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 GL. Made free and modern.
+</footer>
+</body>
+</html>
